@@ -1,0 +1,17 @@
+name = "pharma-verify-validators"
+version = "0.1.0"
+license = "Apache-2.0"
+description = "Aiken validators for PharmaVerify batch token minting and management"
+
+[dependencies]
+aiken-lang/stdlib = "1.7.0"
+
+[[config.parameters]]
+title = "manufacturer_keys"
+description = "List of authorized manufacturer public key hashes"
+type = "List<ByteArray>"
+
+[[config.parameters]]
+title = "regulator_keys"
+description = "List of authorized regulator public key hashes"
+type = "List<ByteArray>"

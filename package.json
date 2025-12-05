@@ -1,0 +1,34 @@
+{
+    "name": "pharma-verify",
+    "version": "1.0.0",
+    "description": "Blockchain-based pharmaceutical verification system",
+    "private": true,
+    "workspaces": [
+        "mobile",
+        "web-dashboard",
+        "admin-portal",
+        "backend/*",
+        "cardano-integration"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:ai\"",
+        "dev:backend": "docker-compose -f infrastructure/docker-compose.yml up api-gateway verification-service",
+        "dev:frontend": "cd web-dashboard && npm run dev",
+        "dev:mobile": "cd mobile && npm start",
+        "dev:ai": "cd ai-subsystem && python -m uvicorn src.main:app --reload",
+        "build": "npm run build --workspaces",
+        "test": "npm run test --workspaces",
+        "lint": "npm run lint --workspaces",
+        "docker:up": "docker-compose -f infrastructure/docker-compose.yml up -d",
+        "docker:down": "docker-compose -f infrastructure/docker-compose.yml down",
+        "db:migrate": "node scripts/migrate.js",
+        "db:seed": "node scripts/seed.js"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    },
+    "engines": {
+        "node": ">=20.0.0",
+        "npm": ">=10.0.0"
+    }
+}
